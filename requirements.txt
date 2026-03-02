@@ -1,0 +1,30 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# ALPR FastAPI Service — Python Dependencies
+# ──────────────────────────────────────────────────────────────────────────────
+
+# Web framework & server
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9          # Required for FastAPI file uploads
+
+# Computer Vision
+opencv-python-headless>=4.9.0    # Headless build — no GUI, safe for servers
+numpy>=1.26.4                    # numpy 2.x is fine too
+Pillow>=10.4.0                   # 10.4+ builds cleanly on Python 3.13/3.14
+
+# Object Detection — YOLOv8 / YOLOv10
+ultralytics>=8.2.2               # Auto-downloads yolov8n.pt on first use
+                                  # Swap YOLO_MODEL_PATH in config.py to use
+                                  # your custom ALPR weights
+
+# OCR — deep-learning based (handles blurry / low-res text far better than Tesseract)
+easyocr>=1.7.1
+
+# Scientific computing
+scipy>=1.13.0
+scikit-image>=0.23.2
+
+# Utilities
+python-dotenv>=1.0.1             # Load .env config
+pydantic-settings>=2.2.1         # Settings management
+loguru>=0.7.2                    # Structured logging
